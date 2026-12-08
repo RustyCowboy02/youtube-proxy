@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Ad Shield",
+  "version": "1.0.0",
+  "description": "Blocks YouTube video ads, banner ads and ad tracking requests.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["*://*.youtube.com/*", "*://*.doubleclick.net/*", "*://*.googlesyndication.com/*", "*://*.googleadservices.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "ad_rules", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "YouTube Ad Shield",
+    "default_popup": "popup.html"
+  }
+}

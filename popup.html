@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 220px; margin: 0; padding: 14px; background: #0f0f0f; color: #f1f1f1; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+    .count { font-size: 26px; font-weight: 700; color: #3ea6ff; }
+    button { width: 100%; padding: 6px; border: 1px solid #333; background: #222; color: #ccc; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    button:hover { background: #2a2a2a; }
+    input { transform: scale(1.2); }
+  </style>
+</head>
+<body>
+  <h1>YouTube Ad Shield</h1>
+  <div class="row"><label for="enabled">Ad skipping enabled</label><input type="checkbox" id="enabled"></div>
+  <div class="row"><span>Ads blocked</span><span class="count" id="count">0</span></div>
+  <button id="reset">Reset counter</button>
+  <script src="popup.js"></script>
+</body>
+</html>

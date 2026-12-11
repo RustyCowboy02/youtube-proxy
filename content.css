@@ -21,3 +21,40 @@ ytm-promoted-sparkles-web-renderer,
 ad-slot-renderer {
   display: none !important;
 }
+
+/* ---- Shorts blocking (active while <html> has .yt-shield-no-shorts) ---- */
+/* Shelves and grids of Shorts on home, search, subscriptions and watch pages */
+html.yt-shield-no-shorts ytd-reel-shelf-renderer,
+html.yt-shield-no-shorts ytd-rich-shelf-renderer[is-shorts],
+html.yt-shield-no-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.yt-shield-no-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.yt-shield-no-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+html.yt-shield-no-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.yt-shield-no-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
+html.yt-shield-no-shorts ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+/* Single Shorts mixed into feeds, search results, channel grids and the sidebar */
+html.yt-shield-no-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts yt-lockup-view-model:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytd-reel-item-renderer,
+html.yt-shield-no-shorts ytm-shorts-lockup-view-model,
+html.yt-shield-no-shorts ytm-shorts-lockup-view-model-v2,
+/* Navigation: sidebar, mini sidebar, channel tab and filter chip */
+html.yt-shield-no-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.yt-shield-no-shorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.yt-shield-no-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.yt-shield-no-shorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html.yt-shield-no-shorts yt-tab-shape[tab-title="Shorts"],
+html.yt-shield-no-shorts tp-yt-paper-tab:has(a[href$="/shorts"]),
+html.yt-shield-no-shorts yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]),
+/* Mobile site (m.youtube.com) */
+html.yt-shield-no-shorts ytm-reel-shelf-renderer,
+html.yt-shield-no-shorts ytm-rich-section-renderer:has(ytm-reel-shelf-renderer),
+html.yt-shield-no-shorts ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.yt-shield-no-shorts ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytm-video-with-context-renderer:has(a[href^="/shorts/"]),
+html.yt-shield-no-shorts ytm-pivot-bar-item-renderer:has(.pivot-shorts) {
+  display: none !important;
+}

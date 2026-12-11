@@ -90,10 +90,65 @@
     }
   }
 
+  // ---- Shorts blocking ----
+  // CSS in content.css hides Shorts while <html> has this class; set it right
+  // away (default on) so there is no flash, then correct it from storage.
+  const SHORTS_CLASS = 'yt-shield-no-shorts';
+  let blockShorts = true;
+  let shortsSettingLoaded = false; // don't redirect on the default before storage answers
+
+  function applyShortsClass() {
+    document.documentElement?.classList.toggle(SHORTS_CLASS, blockShorts);
+  }
+
+  // /shorts/VIDEO_ID -> /watch?v=VIDEO_ID (plays it in the normal player)
+  function shortsToWatch(url) {
+    const m = url.pathname.match(/^\/shorts\/([A-Za-z0-9_-]+)/);
+    return m ? `${url.origin}/watch?v=${m[1]}` : null;
+  }
+
+  function redirectIfShorts() {
+    if (!shortsSettingLoaded || !blockShorts || window.top !== window) return;
+    const target = shortsToWatch(location);
+    if (target) location.replace(target);
+  }
+
+  applyShortsClass();
+  chrome.storage.local.get({ blockShorts: true }, (s) => {
+    blockShorts = s.blockShorts;
+    shortsSettingLoaded = true;
+    applyShortsClass();
+    redirectIfShorts();
+  });
+  chrome.storage.onChanged.addListener((c) => {
+    if (!c.blockShorts) return;
+    blockShorts = c.blockShorts.newValue;
+    applyShortsClass();
+    redirectIfShorts();
+  });
+
+  // Catch clicks on Shorts links before YouTube's in-page router opens the Shorts player
+  document.addEventListener('click', (e) => {
+    if (!blockShorts || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const a = e.target.closest?.('a[href*="/shorts/"]');
+    if (!a) return;
+    const target = shortsToWatch(new URL(a.href, location.href));
+    if (!target) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    location.assign(target);
+  }, true);
+
+  // In-page navigation (YouTube is a single-page app) can still land on /shorts/
+  document.addEventListener('yt-navigate-finish', redirectIfShorts);
+  window.addEventListener('popstate', redirectIfShorts);
+
   const observer = new MutationObserver(tick);
   const start = () => {
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-    setInterval(tick, 500);
+    setInterval(() => { tick(); redirectIfShorts(); }, 500);
+    applyShortsClass();
+    redirectIfShorts();
     tick();
   };
 
